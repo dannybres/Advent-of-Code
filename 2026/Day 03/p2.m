@@ -1,0 +1,16 @@
+%% day3puzzle2 - Daniel Breslan - Advent Of Code 2026
+data = char(readlines("input.txt")) == '#';
+day3puzzle2result = 0;
+
+for cOffset = 0:width(data) - 1
+    for rOffset = 1:(width(data) - cOffset - 1)
+        day3puzzle2result = day3puzzle2result + nnz(...
+            data(1:end - cOffset - rOffset,1+cOffset:end-rOffset) & ...
+            data(rOffset + 1:end-cOffset,1:end-rOffset-cOffset ) & ...
+            data(1+rOffset+cOffset:end,1+rOffset:end-cOffset) & ...
+            data(1+cOffset:end-rOffset,1+rOffset+cOffset:end)...
+            );
+    end
+end
+
+day3puzzle2result
